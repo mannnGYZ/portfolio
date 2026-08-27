@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --about-bg: #050505;
+  --about-bg-2: #111111;
+
+  --about-ink: #f5f5f0;
+  --about-muted: #888888;
+
+  --about-line: rgba(255, 255, 255, 0.08);
+  --about-line-strong: rgba(255, 255, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #0a0a0a;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+::selection {
+  background: #f3f2ee;
+  color: #0a0a0a;
+}
+
+/* Hide native scrollbar, Lenis drives scroll feel */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* ---------- Grain / noise overlay ---------- */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 8s steps(8) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, 2%); }
+  30% { transform: translate(-3%, 1%); }
+  40% { transform: translate(2%, -2%); }
+  50% { transform: translate(-1%, 3%); }
+  60% { transform: translate(3%, -1%); }
+  70% { transform: translate(-2%, 2%); }
+  80% { transform: translate(1%, -3%); }
+  90% { transform: translate(-3%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Typography helpers ---------- */
+.font-display {
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.hairline {
+  background: rgba(243, 242, 238, 0.14);
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---------- Section stacking ---------- */
+.scene {
+  position: relative;
+  background: #0a0a0a;
+}
+
+.scene-panel {
+  position: relative;
+  z-index: 1;
+  background: #0a0a0a;
+  box-shadow: 0 -60px 120px 40px rgba(0, 0, 0, 0.75);
+}
+
+/* Utility: clip reveal helpers used by GSAP (initial states) */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+}
+
+.mask-line span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid #f3f2ee;
+  outline-offset: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
